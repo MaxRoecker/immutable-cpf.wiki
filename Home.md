@@ -1,5 +1,3 @@
-[immutable-cpf](../README.md) / CPF
-
 # Class: CPF
 
 An immutable class to represent CPF documents.
@@ -63,7 +61,7 @@ ___
 
 ### Nil
 
-▪ `Static` `Readonly` **Nil**: [CPF]()
+▪ `Static` `Readonly` **Nil**: [CPF](#class-cpf)
 
 An empty instance of CPF.
 
@@ -177,13 +175,13 @@ ___
 
 ### create
 
-▸ `Static` **create**(): [CPF]()
+▸ `Static` **create**(): [CPF](#class-cpf)
 
 Creates new valid CPF instance of random numbers.
 
 #### Returns
 
-[CPF]()
+[CPF](#class-cpf)
 
 a CPF instance.
 
@@ -211,7 +209,7 @@ ___
 
 ### from
 
-▸ `Static` **from**(`formatted`): [CPF]()
+▸ `Static` **from**(`formatted`): [CPF](#class-cpf)
 
 Creates a CPF instance from an string. The string can be formatted or not.
 If not enough digits are found on the string, an incomplete CPF will be
@@ -225,6 +223,6 @@ returned.
 
 #### Returns
 
-[CPF]()
+[CPF](#class-cpf)
 
 a CPF instance.
