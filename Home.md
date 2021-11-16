@@ -10,26 +10,31 @@ An immutable class to represent CPF documents.
 
 ### Constructors
 
-- [constructor](#constructor)
+- [constructor](cpf.md#constructor)
 
 ### Properties
 
-- [digits](#digits)
-- [hash](#hash)
-- [Nil](#nil)
+- [digits](cpf.md#digits)
+- [hash](cpf.md#hash)
+- [Nil](cpf.md#nil)
+
+### Accessors
+
+- [size](cpf.md#size)
 
 ### Methods
 
-- [checkValidity](#checkvalidity)
-- [equals](#equals)
-- [format](#format)
-- [hashCode](#hashcode)
-- [toArray](#toarray)
-- [toJSON](#tojson)
-- [toString](#tostring)
-- [create](#create)
-- [digit](#digit)
-- [from](#from)
+- [[Symbol.iterator]](cpf.md#[symbol.iterator])
+- [checkValidity](cpf.md#checkvalidity)
+- [equals](cpf.md#equals)
+- [format](cpf.md#format)
+- [hashCode](cpf.md#hashcode)
+- [toArray](cpf.md#toarray)
+- [toJSON](cpf.md#tojson)
+- [toString](cpf.md#tostring)
+- [create](cpf.md#create)
+- [digit](cpf.md#digit)
+- [from](cpf.md#from)
 
 ## Constructors
 
@@ -51,30 +56,52 @@ Creates a new immutable instance of CPF.
 
 • `Private` `Readonly` **digits**: `number`[]
 
-___
+---
 
 ### hash
 
 • `Private` `Readonly` **hash**: `number`
 
-___
+---
 
 ### Nil
 
-▪ `Static` `Readonly` **Nil**: [CPF](#class-cpf)
+▪ `Static` `Readonly` **Nil**: [CPF](cpf.md)
 
 An empty instance of CPF.
 
+## Accessors
+
+### size
+
+• `get` **size**(): `number`
+
+The number of digits in the CPF.
+
+#### Returns
+
+`number`
+
 ## Methods
+
+### [Symbol.iterator]
+
+▸ **[Symbol.iterator]**(): `Generator`<number, void, void\>
+
+#### Returns
+
+`Generator`<number, void, void\>
+
+---
 
 ### checkValidity
 
 ▸ **checkValidity**(): `boolean`
 
 Check if the CPF is valid. A CPF is valid if they have 11 digits and
-the two last digits satisfies the [validation algorithm][CPF]
+the two last digits satisfies the [validation algorithm][cpf].
 
-[CPF]: https://pt.wikipedia.org/wiki/Cadastro_de_pessoas_f%C3%ADsicas#D%C3%ADgitos_verificadores
+[cpf]: https://pt.wikipedia.org/wiki/Cadastro_de_pessoas_f%C3%ADsicas#D%C3%ADgitos_verificadores
 
 #### Returns
 
@@ -82,7 +109,7 @@ the two last digits satisfies the [validation algorithm][CPF]
 
 `true` if the CPF is valid, `false` otherwise.
 
-___
+---
 
 ### equals
 
@@ -102,7 +129,7 @@ ___
 
 Evaluable.equals
 
-___
+---
 
 ### format
 
@@ -116,7 +143,7 @@ Formats the CPF in the standard pattern "###.###.###-##".
 
 a formatted string.
 
-___
+---
 
 ### hashCode
 
@@ -130,7 +157,7 @@ ___
 
 Evaluable.hashCode
 
-___
+---
 
 ### toArray
 
@@ -144,7 +171,7 @@ Returns the CPF digits in an array.
 
 a new array witht the digits.
 
-___
+---
 
 ### toJSON
 
@@ -159,7 +186,7 @@ CPF.
 
 an string with the digits.
 
-___
+---
 
 ### toString
 
@@ -171,21 +198,21 @@ ___
 
 a string representation of an object.
 
-___
+---
 
 ### create
 
-▸ `Static` **create**(): [CPF](#class-cpf)
+▸ `Static` **create**(): [CPF](cpf.md)
 
 Creates new valid CPF instance of random numbers.
 
 #### Returns
 
-[CPF](#class-cpf)
+[CPF](cpf.md)
 
 a CPF instance.
 
-___
+---
 
 ### digit
 
@@ -205,11 +232,11 @@ Returns the CPF check digit from the given digits.
 
 the check digit.
 
-___
+---
 
 ### from
 
-▸ `Static` **from**(`formatted`): [CPF](#class-cpf)
+▸ `Static` **from**(`formatted`): [CPF](cpf.md)
 
 Creates a CPF instance from an string. The string can be formatted or not.
 If not enough digits are found on the string, an incomplete CPF will be
@@ -223,6 +250,6 @@ returned.
 
 #### Returns
 
-[CPF](#class-cpf)
+[CPF](cpf.md)
 
 a CPF instance.
