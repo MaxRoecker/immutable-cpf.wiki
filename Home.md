@@ -1,5 +1,3 @@
-[immutable-cpf](../README.md) / CPF
-
 # Class: CPF
 
 An immutable class to represent CPF documents.
@@ -26,7 +24,7 @@ An immutable class to represent CPF documents.
 
 ### Methods
 
-- [[Symbol.iterator]](#[symbol.iterator])
+- [[Symbol.iterator]](#symboliterator)
 - [checkValidity](#checkvalidity)
 - [equals](#equals)
 - [format](#format)
