@@ -25,7 +25,7 @@ An immutable class to represent CPF documents.
 
 ### Methods
 
-- [[Symbol.iterator]](#[symbol.iterator])
+- [[Symbol.iterator]](#symboliterator)
 - [checkValidity](#checkvalidity)
 - [equals](#equals)
 - [format](#format)
