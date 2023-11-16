@@ -27,6 +27,7 @@ An immutable class to represent CPF documents.
 ### Methods
 
 - [[iterator]](#[iterator])
+- [at](#at)
 - [checkValidity](#checkvalidity)
 - [equals](#equals)
 - [format](#format)
@@ -35,6 +36,7 @@ An immutable class to represent CPF documents.
 - [toArray](#toarray)
 - [toJSON](#tojson)
 - [toString](#tostring)
+- [with](#with)
 - [create](#create)
 - [from](#from)
 - [getCheckDigit](#getcheckdigit)
@@ -43,15 +45,15 @@ An immutable class to represent CPF documents.
 
 ### constructor
 
-• **new CPF**(`digits?`): [`CPF`]()
+• **new CPF**(`numbers?`): [`CPF`]()
 
 Creates a new immutable instance of CPF.
 
 #### Parameters
 
-| Name     | Type                   | Default value | Description           |
-| :------- | :--------------------- | :------------ | :-------------------- |
-| `digits` | `Iterable`\<`number`\> | `[]`          | The digits of the CPF |
+| Name      | Type                   | Default value |
+| :-------- | :--------------------- | :------------ |
+| `numbers` | `Iterable`\<`number`\> | `[]`          |
 
 #### Returns
 
@@ -74,8 +76,6 @@ Creates a new immutable instance of CPF.
 ### #seed
 
 ▪ `Static` `Private` **#seed**: `number`
-
-A seed for the hashing algorithm
 
 ---
 
@@ -113,6 +113,8 @@ The number of digits in the CPF.
 
 Use `length` property instead
 
+**`See`**
+
 ## Methods
 
 ### [iterator]
@@ -127,12 +129,32 @@ Iterates over the digits of the CPF.
 
 ---
 
+### at
+
+▸ **at**(`index`): `undefined` \| `number`
+
+Returns the digit located at the specified index. Negative integers count
+back from the last digit in the current CPF.
+
+#### Parameters
+
+| Name    | Type     |
+| :------ | :------- |
+| `index` | `number` |
+
+#### Returns
+
+`undefined` \| `number`
+
+---
+
 ### checkValidity
 
 ▸ **checkValidity**(): `boolean`
 
-Check if the CPF is valid. A CPF is valid if they have 11 digits and
-the two last digits satisfies the [validation algorithm][CPF].
+Returns `true` if the CPF is valid, `false` otherwise. A CPF is valid if
+they have 11 digits and the two last digits satisfies the
+[validation algorithm][CPF].
 
 [CPF]: https://pt.wikipedia.org/wiki/Cadastro_de_pessoas_f%C3%ADsicas#D%C3%ADgitos_verificadores
 
@@ -140,13 +162,14 @@ the two last digits satisfies the [validation algorithm][CPF].
 
 `boolean`
 
-`true` if the CPF is valid, `false` otherwise.
-
 ---
 
 ### equals
 
 ▸ **equals**(`other`): `boolean`
+
+Returns`true` if the given value is equal to this CPF, `false` otherwise.
+Two CPFs are equal if they have the same sequence of digits.
 
 #### Parameters
 
@@ -174,34 +197,19 @@ Formats the CPF in the standard pattern "###.###.###-##".
 
 `string`
 
-a formatted string.
-
 ---
 
 ### getValidity
 
-▸ **getValidity**(): `Object`
+▸ **getValidity**(): [`CPFValidityStateFlags`](#type-cpfvaliditystateflags)
 
-Returns an object that represents the state of validity of the CPF, with
-the following properties:
-
-- `valueMissing`: true if the count of CPF digits is zero;
-- `tooShort`: true if the count of CPF digits between, inclusively, one
-  and ten;
-- `typeMismatch`: true if the number of digits is eleven but the checkdigit
-  algorithm fails.
+Returns an object that represents the state of validity of the CPF.
 
 #### Returns
 
-`Object`
+[`CPFValidityStateFlags`](#type-cpfvaliditystateflags)
 
-the validity state of the CPF.
-
-| Name           | Type      |
-| :------------- | :-------- |
-| `tooShort`     | `boolean` |
-| `typeMismatch` | `boolean` |
-| `valueMissing` | `boolean` |
+**`See`**
 
 ---
 
@@ -229,22 +237,17 @@ Returns the CPF digits in an array.
 
 `number`[]
 
-a new array witht the digits.
-
 ---
 
 ### toJSON
 
 ▸ **toJSON**(): `string`
 
-Serializes the CPF into JSON. Returns a string with all the digits of the
-CPF.
+Serializes the digits of the CPF into JSON string.
 
 #### Returns
 
 `string`
-
-an string with the digits.
 
 ---
 
@@ -252,11 +255,33 @@ an string with the digits.
 
 ▸ **toString**(): `string`
 
+Returns a string representation of an object.
+
 #### Returns
 
 `string`
 
-a string representation of an object.
+---
+
+### with
+
+▸ **with**(`index`, `digit`): [`CPF`]()
+
+Returns a copy of the CPF with the digit at the provided index overwritten
+with the given value. If the index is negative, then it replaces from the
+end of the array. If the index after normalization is out of bounds,
+a `RangeError` is thrown.
+
+#### Parameters
+
+| Name    | Type     |
+| :------ | :------- |
+| `index` | `number` |
+| `digit` | `number` |
+
+#### Returns
+
+[`CPF`]()
 
 ---
 
@@ -269,8 +294,6 @@ Creates new valid CPF instance of random numbers.
 #### Returns
 
 [`CPF`]()
-
-a CPF instance.
 
 ---
 
@@ -292,8 +315,6 @@ returned.
 
 [`CPF`]()
 
-a CPF instance.
-
 ---
 
 ### getCheckDigit
@@ -314,4 +335,18 @@ Returns the CPF check digit from interval of the given digits.
 
 `number`
 
-the check digit.
+# Type: CPFValidityStateFlags
+
+Ƭ **CPFValidityStateFlags**: `Object`
+
+Represents the state of validity of the CPF.
+
+#### Type declaration
+
+| Name           | Type      | Description                                                                                     |
+| :------------- | :-------- | :---------------------------------------------------------------------------------------------- |
+| `tooShort`     | `boolean` | Flagged as `true` if the count of CPF digits between, inclusively, one and ten.                 |
+| `typeMismatch` | `boolean` | Flagged as `true` if the number of digits is eleven but the [check digit algorithm][CPF] fails. |
+| `valueMissing` | `boolean` | Flagged as `true` if the count of CPF digits is zero.                                           |
+
+[CPF]: https://pt.wikipedia.org/wiki/Cadastro_de_pessoas_f%C3%ADsicas#D%C3%ADgitos_verificadores
